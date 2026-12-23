@@ -1,0 +1,10 @@
+{
+  "theme": "obsidian",
+  "accentColor": "#5c66f5",
+  "cssTheme": "Darkyan",
+  "translucency": true,
+  "enabledCssSnippets": [
+    "paleta-canvas-grafo"
+  ],
+  "showRibbon": true
+}

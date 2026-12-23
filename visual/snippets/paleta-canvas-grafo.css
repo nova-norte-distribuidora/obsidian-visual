@@ -1,0 +1,168 @@
+/* =============================================================================
+   PALETA CANVAS + GRAFO  —  snippet para Obsidian
+   -----------------------------------------------------------------------------
+   O QUE ESTE ARQUIVO FAZ
+   Redefine, em uma paleta única e harmônica, as cores de:
+     1. os 6 slots de cor do Canvas (a paletinha que aparece ao clicar num card);
+     2. o fundo do Canvas e o padrão de pontos (grade);
+     3. os nós e arestas do Graph view.
+
+   A paleta foi construída em volta da cor de destaque do vault (accentColor
+   #5C66F5, um índigo). O slot 6 (violeta) é uma variação direta desse índigo e
+   o "nó focado" do grafo usa o accent exato, então tudo conversa entre si.
+
+   Há duas variantes completas no arquivo — tema ESCURO e tema CLARO. As duas
+   podem (e devem) ficar ativas ao mesmo tempo: o Obsidian aplica automaticamente
+   a que corresponde ao modo atual, via as classes .theme-dark / .theme-light
+   que ele coloca no <body>.
+
+   COMO INSTALAR
+     1. Copie este arquivo para  <seu-vault>/.obsidian/snippets/
+        (o instalador deste pacote ja faz isso)
+     2. Obsidian → Settings (Configurações) → Appearance (Aparência)
+     3. Role até "CSS snippets", clique no ícone de recarregar
+     4. Ligue a chavinha de "paleta-canvas-grafo"
+   Editar o arquivo e salvar aplica na hora, sem reiniciar o Obsidian.
+
+   NOTA TÉCNICA IMPORTANTE (não mude sem entender)
+   As variáveis --canvas-color-1..6 NÃO aceitam hexadecimal. O Obsidian lê o
+   valor delas e o injeta dentro de rgb()/rgba() para gerar o preenchimento e a
+   borda do card — no código do app: rgba(var(--canvas-color), 0.1). Por isso o
+   valor precisa ser um TRIPLETO "R, G, B" sem o rgb() em volta. O hex
+   equivalente de cada uma está no comentário ao lado de cada linha.
+   Já --canvas-background, --canvas-dot-pattern, --canvas-card-label-color e
+   todas as --graph-* são cores normais e aceitam hex direto.
+
+   Nomes das variáveis conferidos em:
+     https://docs.obsidian.md/Reference/CSS+variables/Plugins/Canvas
+     https://docs.obsidian.md/Reference/CSS+variables/Plugins/Graph
+   ============================================================================= */
+
+
+/* =============================================================================
+   TEMA ESCURO
+   ============================================================================= */
+body.theme-dark {
+
+  /* ---------------------------------------------------------------------------
+     1. OS 6 SLOTS DE COR DO CANVAS
+     Matizes bem separados no círculo cromático (~355°, 26°, 50°, 144°, 194°,
+     253°) para que nenhum par se confunda de relance. Valores em tripleto R,G,B.
+     --------------------------------------------------------------------------- */
+  --canvas-color-1: 239, 95, 107;   /* #EF5F6B  vermelho/rubi   — urgente, bloqueado, risco   */
+  --canvas-color-2: 245, 136, 60;   /* #F5883C  laranja/âmbar   — em execução, precisa de mim */
+  --canvas-color-3: 239, 211, 79;   /* #EFD34F  amarelo/ouro    — em espera, aguardando terceiro */
+  --canvas-color-4: 87, 199, 126;   /* #57C77E  verde/esmeralda — feito, validado, aprovado   */
+  --canvas-color-5: 70, 185, 222;   /* #46B9DE  ciano           — referência, dado, insumo    */
+  --canvas-color-6: 169, 140, 255;  /* #A98CFF  violeta         — ideia, hipótese (irmão do accent #5C66F5) */
+
+  /* ---------------------------------------------------------------------------
+     2. FUNDO DO CANVAS E GRADE DE PONTOS
+     --------------------------------------------------------------------------- */
+  --canvas-background: #16171B;      /* fundo do canvas — grafite levemente azulado, mais fundo que a nota */
+  --canvas-dot-pattern: #2B2D36;     /* pontinhos da grade — visíveis, mas sem competir com os cards */
+  --canvas-card-label-color: #8B90A0;/* rótulo/legenda do card — cinza frio legível               */
+
+  /* ---------------------------------------------------------------------------
+     3. GRAPH VIEW
+     Nó comum fica neutro de propósito: assim os grupos de cor que você definir
+     em Graph view → Groups é que saltam aos olhos.
+     --------------------------------------------------------------------------- */
+  --graph-line: #33353F;             /* arestas — discretas, dão a malha sem virar ruído    */
+  --graph-node: #7E859B;             /* nó normal (nota resolvida) — cinza-azulado neutro   */
+  --graph-node-focused: #7C86FF;     /* nó focado/hover — o accent #5C66F5 clareado p/ dark */
+  --graph-node-tag: #EFD34F;         /* nó de tag — mesmo ouro do slot 3 do canvas          */
+  --graph-node-attachment: #46B9DE;  /* nó de anexo — mesmo ciano do slot 5 do canvas       */
+  --graph-node-unresolved: #4A4C57;  /* link não-resolvido — apagado, quase fundo           */
+  --graph-text: #C9CDD8;             /* rótulos dos nós — claro o bastante para ler no zoom  */
+}
+
+
+/* =============================================================================
+   TEMA CLARO
+   Mesmos matizes do escuro, porém escurecidos e mais saturados para manter
+   contraste sobre fundo claro. O significado de cada slot continua o mesmo,
+   então um card vermelho continua vermelho ao trocar de modo.
+   ============================================================================= */
+body.theme-light {
+
+  /* ---------------------------------------------------------------------------
+     1. OS 6 SLOTS DE COR DO CANVAS
+     Todas com contraste >= 3:1 sobre o fundo claro (mínimo WCAG p/ elemento
+     gráfico), já que aqui a cor vira borda e preenchimento translúcido do card.
+     --------------------------------------------------------------------------- */
+  --canvas-color-1: 217, 63, 82;    /* #D93F52  vermelho/rubi   — urgente, bloqueado, risco   */
+  --canvas-color-2: 210, 112, 28;   /* #D2701C  laranja/âmbar   — em execução, precisa de mim */
+  --canvas-color-3: 156, 135, 3;    /* #9C8703  ouro/ocre       — em espera, aguardando terceiro */
+  --canvas-color-4: 31, 157, 87;    /* #1F9D57  verde/esmeralda — feito, validado, aprovado   */
+  --canvas-color-5: 15, 135, 178;   /* #0F87B2  ciano/petróleo  — referência, dado, insumo    */
+  --canvas-color-6: 107, 84, 217;   /* #6B54D9  violeta         — ideia, hipótese (irmão do accent #5C66F5) */
+
+  /* ---------------------------------------------------------------------------
+     2. FUNDO DO CANVAS E GRADE DE PONTOS
+     --------------------------------------------------------------------------- */
+  --canvas-background: #F7F8FA;      /* fundo do canvas — branco levemente frio, menos ofuscante */
+  --canvas-dot-pattern: #DDE1EA;     /* pontinhos da grade — presentes, mas suaves               */
+  --canvas-card-label-color: #767C8C;/* rótulo/legenda do card — cinza frio legível              */
+
+  /* ---------------------------------------------------------------------------
+     3. GRAPH VIEW
+     --------------------------------------------------------------------------- */
+  --graph-line: #D3D7E0;             /* arestas — cinza claro, malha sem poluir             */
+  --graph-node: #8A90A0;             /* nó normal (nota resolvida) — cinza-azulado neutro    */
+  --graph-node-focused: #5C66F5;     /* nó focado/hover — o accent exato do vault           */
+  --graph-node-tag: #9C8703;         /* nó de tag — mesmo ocre do slot 3 do canvas          */
+  --graph-node-attachment: #0F87B2;  /* nó de anexo — mesmo ciano do slot 5 do canvas       */
+  --graph-node-unresolved: #C3C7D1;  /* link não-resolvido — apagado, quase fundo           */
+  --graph-text: #3A3F4C;             /* rótulos dos nós — grafite, alto contraste           */
+}
+
+
+/* =============================================================================
+   AJUSTES FINOS OPCIONAIS
+   Tudo abaixo está DESATIVADO (comentado). Para ligar um bloco, apague o
+   marcador de ABERTURA de comentario na primeira linha dele e o marcador de
+   FECHAMENTO na ultima linha dele — ou seja, deixe so as regras no meio.
+   ============================================================================= */
+
+/* --- (A) Canvas sem grade: fundo totalmente liso, sem pontinhos ---------------
+body.theme-dark  { --canvas-dot-pattern: #16171B; }
+body.theme-light { --canvas-dot-pattern: #F7F8FA; }
+------------------------------------------------------------------------------ */
+
+/* --- (B) Grade mais marcada, para alinhar cards a olho ------------------------
+body.theme-dark  { --canvas-dot-pattern: #3C3F4B; }
+body.theme-light { --canvas-dot-pattern: #C6CBD6; }
+------------------------------------------------------------------------------ */
+
+/* --- (C) Arestas do grafo mais visíveis (bom em grafo grande e denso) --------- */
+body.theme-dark  { --graph-line: #4A4D59; }
+body.theme-light { --graph-line: #B8BEC9; }
+/* ------------------------------------------------------------------------------ */
+
+/* --- (D) Nó comum bem apagado: só os grupos de cor aparecem -------------------
+body.theme-dark  { --graph-node: #575C6B; }
+body.theme-light { --graph-node: #B0B5C0; }
+------------------------------------------------------------------------------ */
+
+/* --- (E) Nó de tag e de anexo no mesmo cinza dos demais (desliga o destaque) --
+body.theme-dark  { --graph-node-tag: #7E859B; --graph-node-attachment: #7E859B; }
+body.theme-light { --graph-node-tag: #8A90A0; --graph-node-attachment: #8A90A0; }
+------------------------------------------------------------------------------ */
+
+/* --- (F) Canvas com fundo puro preto/branco ----------------------------------
+body.theme-dark  { --canvas-background: #0D0E11; }
+body.theme-light { --canvas-background: #FFFFFF; }
+------------------------------------------------------------------------------ */
+
+/* --- (G) Paleta do canvas mais suave (pastel): menos saturada ----------------
+     Útil quando há muitos cards coloridos juntos e a tela fica "gritando".
+body.theme-dark {
+  --canvas-color-1: 222, 130, 138;
+  --canvas-color-2: 224, 160, 112;
+  --canvas-color-3: 222, 205, 130;
+  --canvas-color-4: 130, 200, 158;
+  --canvas-color-5: 122, 190, 212;
+  --canvas-color-6: 178, 163, 235;
+}
+------------------------------------------------------------------------------ */
